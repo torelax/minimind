@@ -4,3 +4,9 @@ __pycache__/
 out
 website/
 docs-minimind/
+
+# 本地训练数据
+/dataset/*.jsonl
+/dataset/images/
+/dataset/README.md
+/dataset/.gitattributes

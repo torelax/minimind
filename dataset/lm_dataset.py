@@ -89,10 +89,17 @@ class SFTDataset(Dataset):
         )
 
     def generate_labels(self, input_ids):
+        # 先把整条 label 初始化为 `-100`，默认不参与交叉熵。
         labels = [-100] * len(input_ids)
+        # 只为每个 `<|im_start|>assistant\n` 后到 `<|im_end|>\n` 的 token 写入真实 id。
         i = 0
         while i < len(input_ids):
+            # bos_id 是完整 assistant 头的 token 序列，例如：
+            # [<|im_start|>, ass, ist, ant, \n]。
             if input_ids[i:i + len(self.bos_id)] == self.bos_id:
+                # start 是回答正文第一个 token 的位置，不含 assistant 头末尾的 \n。
+                # 模型计算 loss 时会对 logits 和 labels 做一位 shift，因此该 \n 的 logits
+                # 正好预测正文的第一个 token。
                 start = i + len(self.bos_id)
                 end = start
                 while end < len(input_ids):

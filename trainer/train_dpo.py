@@ -33,6 +33,7 @@ def logits_to_log_probs(logits, labels):
 
 def dpo_loss(ref_log_probs, policy_log_probs, mask, beta):
     # ref_log_probs 和 policy_log_probs 都是 shape: (batch_size, seq_len)
+    # 每条候选回答的有效 token log-prob 相加，得到整段回答的 log π(y | x)。
     ref_log_probs = (ref_log_probs * mask).sum(dim=1)
     policy_log_probs = (policy_log_probs * mask).sum(dim=1)
 
